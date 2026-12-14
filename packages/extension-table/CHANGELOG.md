@@ -1,5 +1,28 @@
 # Change Log
 
+## 4.0.0-next.0
+
+### Minor Changes
+
+- 184f347: The Table extension can now set several attributes on the selected cells at once and empty the selected cells. Setting one cell attribute no longer skips a whole cell selection because one of its cells already has the value, and it returns `false` for an attribute the cells do not define or an equal `colwidth` array.
+- 184f347: The Table extension can now duplicate a row or column.
+- 184f347: The Table extension can now move a row or column to another place in the table, and select a whole row or column.
+- 184f347: The Table extension now selects the content of the cell first when you select all inside a table, then the whole table, then the document.
+- 184f347: The Table extension can now sort the rows of a table by the text in one column. Sorting is not available in collaborative editors.
+- 184f347: The Table extension can now give cells a background color, and keeps it in pasted and loaded HTML.
+- 184f347: The Table extension can now mark the cell that holds the cursor, so you can style it.
+
+### Patch Changes
+
+- 6048bda: Table cells exported to Markdown now escape literal pipe characters, so the cell content survives when the output is read back.
+- cd7d7ab: Multi-block table cells no longer leak a U+001F control character into Markdown.
+- 3b6e387: Right-clicking a cell inside a multi-cell table selection no longer collapses that selection.
+- 17ec9ff: Prevent extra CSS declarations from being rendered from editor content.
+- 352dea4: Apply custom table attributes when resizing is enabled and keep them current after attribute changes.
+- 184f347: The Table extension no longer breaks a table when a command that adds columns, merges or splits cells, or repairs tables runs in a chain after another command.
+- 643792f: Reduce bundle size by targeting ES2022. Environments without ES2022 syntax support must transpile the packages.
+- 6c9c204: Table cells and headers no longer render the default `colspan="1"` and `rowspan="1"` attributes. Cells that actually span still render them, matching how prosemirror-tables serializes spans.
+
 ## 3.30.3
 
 ### Patch Changes
