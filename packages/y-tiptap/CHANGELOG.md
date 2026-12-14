@@ -1,5 +1,13 @@
 # @tiptap/y-tiptap
 
+## 3.3.3
+
+### Patch Changes
+
+- 32e22c1: Prevent viewing historical snapshots from changing or deleting live shared content.
+- 3636dd5: When blocks carry a unique attribute such as an id, a remote edit in the paragraph you are typing in no longer moves your cursor. Before, two people typing in the same paragraph at once could get their text interleaved.
+- 15a8416: Place the cursor after the Markdown marker and space when undoing automatic formatting in a collaborative editor.
+
 ## 3.3.2
 
 ### Patch Changes

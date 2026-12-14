@@ -1,5 +1,78 @@
 # Releases
 
+## v3.35.3
+
+### @tiptap/core
+
+#### Patch Changes
+
+- 9468280: Pressing Enter with text selected inside a code block or heading in a list item no longer throws `TransformError: Inconsistent open depths` or leaves the selection deleted without splitting.
+- 8edc4d2: `errorOnInvalidContent` now also rejects invalid nesting when the JSON content is an array of nodes.
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-details
+
+#### Patch Changes
+
+- 01789f7: Preserve custom attributes when toggling a Details node with `persist: true`.
+
+### @tiptap/extension-image
+
+#### Patch Changes
+
+- 9059f18: Escape double quotes and backslashes in link and image titles when serializing to Markdown, so the link or image is not lost on the next parse.
+
+### @tiptap/extension-link
+
+#### Patch Changes
+
+- 9059f18: Escape double quotes and backslashes in link and image titles when serializing to Markdown, so the link or image is not lost on the next parse.
+
+### @tiptap/extension-list
+
+#### Patch Changes
+
+- e17c4c0: Fixed Markdown serialization throwing on an empty ordered list item (for example `1. text\n2. `): the parsed item now gets an empty paragraph, as an empty bullet list item does
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-mathematics
+
+#### Patch Changes
+
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-text-align
+
+#### Patch Changes
+
+- d9eb3e3: Make cut, focus, math, list, and text alignment commands respect earlier changes in the same command chain.
+
+### @tiptap/extension-unique-id
+
+#### Patch Changes
+
+- be7390a: Sync generated IDs to the shared document when collaboration content first loads.
+
+### @tiptap/markdown
+
+#### Patch Changes
+
+- 960e922: Preserve HTML comment-only tokens as literal text in Markdown, including comments inside headings.
+
+### @tiptap/suggestion
+
+#### Patch Changes
+
+- bfa5786: Pressing Escape during IME composition no longer dismisses the active suggestion.
+
+### @tiptap/y-tiptap
+
+#### Patch Changes
+
+- 32e22c1: Prevent viewing historical snapshots from changing or deleting live shared content.
+- 3636dd5: When blocks carry a unique attribute such as an id, a remote edit in the paragraph you are typing in no longer moves your cursor. Before, two people typing in the same paragraph at once could get their text interleaved.
+- 15a8416: Place the cursor after the Markdown marker and space when undoing automatic formatting in a collaborative editor.
+
 ## v3.35.2
 
 ### @tiptap/extension-drag-handle
